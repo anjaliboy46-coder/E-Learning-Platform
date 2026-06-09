@@ -1,0 +1,314 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>🖥️Programming Quiz</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#a1c4fd,#c2e9fb);
+margin:0;
+}
+
+.container{
+width:700px;
+margin:30px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+}
+
+.timer{
+text-align:center;
+font-size:20px;
+color:red;
+margin-bottom:20px;
+}
+
+.question-box{
+background:#f9f9f9;
+padding:15px;
+margin-bottom:15px;
+border-radius:6px;
+border-left:6px solid #4CAF50;
+}
+
+.options{
+margin-top:8px;
+margin-left:10px;
+}
+
+.options label{
+display:block;
+margin:5px 0;
+cursor:pointer;
+}
+
+button{
+display:block;
+margin:20px auto;
+padding:10px 25px;
+background:#ff7043;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#f4511e;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>💻Basic Programming Quiz (15 Questions)</h2>
+
+<div class="timer">
+Time Left: <span id="time">05:00</span>
+</div>
+
+<form id="quizForm">
+
+<!-- Question 1 -->
+<div class="question-box">
+<p><b>1. Who developed C language?</b></p>
+<div class="options">
+<label><input type="radio" name="q1" value="1"> Dennis Ritchie</label>
+<label><input type="radio" name="q1" value="0"> James Gosling</label>
+<label><input type="radio" name="q1" value="0"> Guido Van Rossum</label>
+</div>
+</div>
+
+<!-- Question 2 -->
+<div class="question-box">
+<p><b>2. Python file extension?</b></p>
+<div class="options">
+<label><input type="radio" name="q2" value="1"> .py</label>
+<label><input type="radio" name="q2" value="0"> .cpp</label>
+<label><input type="radio" name="q2" value="0"> .java</label>
+</div>
+</div>
+
+<!-- Question 3 -->
+<div class="question-box">
+<p><b>3. Java was created by?</b></p>
+<div class="options">
+<label><input type="radio" name="q3" value="1"> James Gosling</label>
+<label><input type="radio" name="q3" value="0"> Bill Gates</label>
+<label><input type="radio" name="q3" value="0"> Elon Musk</label>
+</div>
+</div>
+
+<!-- Question 4 -->
+<div class="question-box">
+<p><b>4. HTML stands for?</b></p>
+<div class="options">
+<label><input type="radio" name="q4" value="1"> Hyper Text Markup Language</label>
+<label><input type="radio" name="q4" value="0"> High Text Machine Language</label>
+<label><input type="radio" name="q4" value="0"> Hyper Tool Machine Language</label>
+</div>
+</div>
+
+<!-- Question 5 -->
+<div class="question-box">
+<p><b>5. JavaScript runs in?</b></p>
+<div class="options">
+<label><input type="radio" name="q5" value="1"> Browser</label>
+<label><input type="radio" name="q5" value="0"> Printer</label>
+<label><input type="radio" name="q5" value="0"> Keyboard</label>
+</div>
+</div>
+
+<!-- Question 6 -->
+<div class="question-box">
+<p><b>6. Which language styles web pages?</b></p>
+<div class="options">
+<label><input type="radio" name="q6" value="1"> CSS</label>
+<label><input type="radio" name="q6" value="0"> Python</label>
+<label><input type="radio" name="q6" value="0"> Java</label>
+</div>
+</div>
+
+<!-- Question 7 -->
+<div class="question-box">
+<p><b>7. Python creator?</b></p>
+<div class="options">
+<label><input type="radio" name="q7" value="1"> Guido Van Rossum</label>
+<label><input type="radio" name="q7" value="0"> Dennis Ritchie</label>
+<label><input type="radio" name="q7" value="0"> Steve Jobs</label>
+</div>
+</div>
+
+<!-- Question 8 -->
+<div class="question-box">
+<p><b>8. Java programs run on?</b></p>
+<div class="options">
+<label><input type="radio" name="q8" value="1"> JVM</label>
+<label><input type="radio" name="q8" value="0"> RAM</label>
+<label><input type="radio" name="q8" value="0"> BIOS</label>
+</div>
+</div>
+
+<!-- Question 9 -->
+<div class="question-box">
+<p><b>9. HTML tag for link?</b></p>
+<div class="options">
+<label><input type="radio" name="q9" value="1"> &lt;a&gt;</label>
+<label><input type="radio" name="q9" value="0"> &lt;div&gt;</label>
+<label><input type="radio" name="q9" value="0"> &lt;span&gt;</label>
+</div>
+</div>
+
+<!-- Question 10 -->
+<div class="question-box">
+<p><b>10. Print in Python?</b></p>
+<div class="options">
+<label><input type="radio" name="q10" value="1"> print()</label>
+<label><input type="radio" name="q10" value="0"> show()</label>
+<label><input type="radio" name="q10" value="0"> output()</label>
+</div>
+</div>
+
+<!-- Question 11 -->
+<div class="question-box">
+<p><b>11. HTML is used for?</b></p>
+<div class="options">
+<label><input type="radio" name="q11" value="1"> Web pages</label>
+<label><input type="radio" name="q11" value="0"> Database</label>
+<label><input type="radio" name="q11" value="0"> OS</label>
+</div>
+</div>
+
+<!-- Question 12 -->
+<div class="question-box">
+<p><b>12. JavaScript is mainly used for?</b></p>
+<div class="options">
+<label><input type="radio" name="q12" value="1"> Web development</label>
+<label><input type="radio" name="q12" value="0"> Cooking</label>
+<label><input type="radio" name="q12" value="0"> Drawing</label>
+</div>
+</div>
+
+<!-- Question 13 -->
+<div class="question-box">
+<p><b>13. CSS stands for?</b></p>
+<div class="options">
+<label><input type="radio" name="q13" value="1"> Cascading Style Sheets</label>
+<label><input type="radio" name="q13" value="0"> Computer Style Sheets</label>
+<label><input type="radio" name="q13" value="0"> Creative Style Sheets</label>
+</div>
+</div>
+
+<!-- Question 14 -->
+<div class="question-box">
+<p><b>14. Which tag creates heading?</b></p>
+<div class="options">
+<label><input type="radio" name="q14" value="1"> &lt;h1&gt;</label>
+<label><input type="radio" name="q14" value="0"> &lt;p&gt;</label>
+<label><input type="radio" name="q14" value="0"> &lt;img&gt;</label>
+</div>
+</div>
+
+<!-- Question 15 -->
+<div class="question-box">
+<p><b>15. C language belongs to?</b></p>
+<div class="options">
+<label><input type="radio" name="q15" value="1"> Programming Language</label>
+<label><input type="radio" name="q15" value="0"> Database</label>
+<label><input type="radio" name="q15" value="0"> Browser</label>
+</div>
+</div>
+
+<button type="button" onclick="submitQuiz()">Submit Quiz</button>
+
+</form>
+</div>
+
+<script>
+
+/* Check if student already attempted quiz */
+
+let student = JSON.parse(localStorage.getItem("currentStudent"));
+let students = JSON.parse(localStorage.getItem("students") || "[]");
+
+let foundStudent = students.find(s => s.email === student.email);
+
+if(foundStudent && foundStudent.score !== undefined){
+alert("You have already attempted the quiz. Only one attempt is allowed.");
+window.location = "result.html";
+}
+
+
+/* Timer */
+
+let time = 300;
+
+let timer = setInterval(function(){
+
+let minutes = Math.floor(time/60);
+let seconds = time % 60;
+
+if(seconds < 10) seconds = "0" + seconds;
+
+document.getElementById("time").innerText = minutes + ":" + seconds;
+
+time--;
+
+if(time < 0){
+clearInterval(timer);
+alert("Time Up! Quiz Submitted");
+submitQuiz();
+}
+
+},1000);
+
+
+/* Submit Quiz */
+
+function submitQuiz(){
+
+let score = 0;
+
+for(let i=1;i<=15;i++){
+
+let ans=document.querySelector('input[name="q'+i+'"]:checked');
+
+if(ans){
+score += parseInt(ans.value);
+}
+
+}
+
+student.score = score;
+
+students = students.map(s=>{
+if(s.email === student.email){
+s.score = score;
+}
+return s;
+});
+
+localStorage.setItem("students", JSON.stringify(students));
+localStorage.setItem("currentResult", JSON.stringify(student));
+
+window.location="result.html";
+
+}
+
+</script>
+
+</body>
+</html>

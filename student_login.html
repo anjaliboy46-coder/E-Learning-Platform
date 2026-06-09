@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>🎓Student Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Student Login</h2>
+
+<input type="email" id="email" placeholder="Enter Email">
+<input type="password" id="password" placeholder="Enter Password">
+
+<button onclick="login()">Login</button>
+
+</div>
+
+<script>
+
+function login(){
+
+let email=document.getElementById("email").value
+let pass=document.getElementById("password").value
+
+let students=JSON.parse(localStorage.getItem("students")||"[]")
+
+let found=students.find(s=>s.email==email && s.password==pass)
+
+if(found){
+
+localStorage.setItem("currentStudent",JSON.stringify(found))
+
+window.location="quiz.html"
+
+}
+else{
+alert("Invalid Login")
+}
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>🎓Quiz Result</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(120deg,#89f7fe,#66a6ff);
+margin:0;
+}
+
+.container{
+width:600px;
+margin:60px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+h2{
+color:#333;
+}
+
+.section{
+text-align:left;
+margin-top:20px;
+}
+
+.section a{
+display:block;
+margin:6px 0;
+color:#0066cc;
+text-decoration:none;
+}
+
+.section a:hover{
+text-decoration:underline;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:6px;
+background:#ff7b54;
+color:white;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+background:#ff5722;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🎓 Quiz Result</h2>
+
+<p id="scoreText" style="font-size:20px;font-weight:bold;"></p>
+
+<div class="section" id="suggestions"></div>
+
+<div class="section" id="courses"></div>
+
+<br>
+
+<button onclick="exitQuiz()">Exit</button>
+
+</div>
+
+<script src="result.js"></script>
+
+</body>
+</html>

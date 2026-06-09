@@ -1,0 +1,78 @@
+body{
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: linear-gradient(135deg,#ffecd2,#fcb69f);
+margin:0;
+padding:0;
+}
+
+.container{
+width:500px;
+margin:60px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+h1,h2{
+color:#333;
+margin-bottom:20px;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+button{
+background:#ff7b54;
+border:none;
+color:white;
+padding:10px 20px;
+margin-top:10px;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff5722;
+}
+
+.quiz-question{
+text-align:left;
+margin-top:20px;
+}
+
+.option{
+display:block;
+margin:6px 0;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:8px;
+}
+
+th{
+background:#ff7b54;
+color:white;
+}
+
+.logout{
+background:#444;
+}
+
+.logout:hover{
+background:#000;
+}

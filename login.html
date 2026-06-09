@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h2>Student Login</h2>
+<div class="error" id="error"></div>
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+<button id="loginBtn">Login</button>
+<p style="text-align:center;margin-top:10px;">Not registered? <a href="student_register.html">Register Here</a></p>
+</div>
+
+<script>
+document.getElementById("loginBtn").addEventListener("click", function(){
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let students = JSON.parse(localStorage.getItem("students") || "[]");
+    let student = students.find(s=>s.email===email && s.password===password);
+    if(!student){ document.getElementById("error").innerText="Invalid credentials!"; return; }
+    localStorage.setItem("currentStudent", JSON.stringify(student));
+    window.location="quiz.html";
+});
+</script>
+</body>
+</html>

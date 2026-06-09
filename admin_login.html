@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>📚Admin Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h2>Admin Login</h2>
+<div class="error" id="error"></div>
+<input type="text" id="adminUser" placeholder="Username">
+<input type="password" id="adminPass" placeholder="Password">
+<button id="loginBtn">Login</button>
+</div>
+
+<script>
+document.getElementById("loginBtn").addEventListener("click",()=>{
+  const user=document.getElementById("adminUser").value;
+  const pass=document.getElementById("adminPass").value;
+  if(user==="admin" && pass==="admin123"){
+    window.location="admin.html";
+  } else { document.getElementById("error").innerText="Invalid Credentials"; }
+});
+</script>
+</body>
+</html>

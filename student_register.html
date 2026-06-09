@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Register</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🎓Student Registration</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+<input type="email" id="email" placeholder="Enter Email">
+<input type="password" id="password" placeholder="Enter Password">
+
+<button onclick="register()">Register</button>
+
+<p>Already registered?</p>
+
+<button onclick="window.location='student_login.html'">Student Login</button>
+
+</div>
+
+<script>
+
+function register(){
+
+let name=document.getElementById("name").value
+let email=document.getElementById("email").value
+let pass=document.getElementById("password").value
+
+let students=JSON.parse(localStorage.getItem("students")||"[]")
+
+students.push({
+name:name,
+email:email,
+password:pass
+})
+
+localStorage.setItem("students",JSON.stringify(students))
+
+alert("Registration Successful")
+
+window.location="student_login.html"
+
+}
+
+</script>
+
+</body>
+</html>

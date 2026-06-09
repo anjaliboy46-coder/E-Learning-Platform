@@ -1,0 +1,170 @@
+```html
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>📚Admin Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(120deg,#f6d365,#fda085);
+margin:0;
+}
+
+.container{
+width:800px;
+margin:50px auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#ff7043;
+color:white;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:15px;
+}
+
+.logout{
+background:#333;
+color:white;
+}
+
+.reset{
+background:#e53935;
+color:white;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+<h2>📚Admin Dashboard</h2>
+
+<table>
+
+<tr>
+<th>Student Email</th>
+<th>Score</th>
+</tr>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+<br>
+
+<button class="reset" onclick="resetData()">Reset Quiz Data</button>
+
+<button class="logout" onclick="logout()">Logout</button>
+
+</div>
+
+
+<script>
+
+/* get students from local storage */
+
+let students = JSON.parse(localStorage.getItem("students") || "[]");
+
+let table = document.getElementById("tableBody");
+
+/* remove duplicate students using email */
+
+let uniqueStudents = [];
+let emails = new Set();
+
+students.forEach(s => {
+
+if(!emails.has(s.email) && s.score !== undefined){
+
+emails.add(s.email);
+uniqueStudents.push(s);
+
+}
+
+});
+
+/* display students in table */
+
+uniqueStudents.forEach(s => {
+
+let row = `<tr>
+<td>${s.email}</td>
+<td>${s.score}</td>
+</tr>`;
+
+table.innerHTML += row;
+
+});
+
+
+/* reset quiz results */
+
+function resetData(){
+
+if(confirm("Clear all quiz results?")){
+
+let students = JSON.parse(localStorage.getItem("students") || "[]");
+
+students = students.map(s=>{
+delete s.score;
+return s;
+});
+
+localStorage.setItem("students",JSON.stringify(students));
+
+alert("Quiz Data Cleared");
+
+location.reload();
+
+}
+
+}
+
+
+/* logout */
+
+function logout(){
+
+window.location="index.html";
+
+}
+
+</script>
+
+</body>
+</html>
